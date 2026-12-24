@@ -48,8 +48,30 @@ const dust=Array.from({length:23000},(_,i)=>{
 function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 let start=performance.now(),t=0,manual=null,mix=0,prev=start,typing='',music=false;
 function switchTree(){manual=mix>.5?0:1}
-canvas.onclick=$('#toggle').onclick=switchTree;
-$('#again').onclick=()=>{start=performance.now();manual=null;mix=0;audio.currentTime=0;if(music)audio.play()};
+let secret=-100;
+const gold=glow('#ffbf55');
+const sparks=Array.from({length:220},()=>[T*R(),55+R()*245,R()*0.42,R()*6]);
+$('#toggle').onclick=switchTree;
+canvas.onclick=e=>{
+ if(e && t>=17 && mix<.15 && Math.hypot(e.clientX-W/2,e.clientY-cy+265*K)<Math.max(30,44*K)){
+  secret=t;return
+ }
+ secret=-100;switchTree()
+};
+function surprise(age){
+ if(t<17 || mix>.95)return;
+ ctx.globalAlpha=(1-mix)*(.36+.23*cos(t*3));
+ shine(0,-265,76+18*cos(t*3),gold);
+ if(age>8)return;
+ ctx.fillStyle='#ffda86';
+ for(const [angle,r,delay,phase] of sparks){
+  const p=(age-delay)/3.4;if(p<=0||p>=1)continue;
+  const l=r*(1-Math.exp(-4*p)),x=l*cos(angle)+12*sin(phase+p*6)*p,y=-265+l*sin(angle)*.62+515*p*p;
+  ctx.globalAlpha=(1-mix)*(1-p*p)*(.66+.33*cos(phase+p*26));
+  shine(x,y,9,gold);star(x,y,1.5+phase*.48,4)
+ }
+}
+$('#again').onclick=()=>{start=performance.now();secret=-100;manual=null;mix=0;audio.currentTime=0;if(music)audio.play()};
 $('#sound').onclick=async()=>{
  if(!audio.paused){audio.pause();music=false;$('#sound').textContent='♫ 原声';return}
  audio.currentTime=t<21.4?t:0;try{await audio.play();music=true;$('#sound').textContent='静音'}catch{$('#sound').textContent='点此重试'}
@@ -102,6 +124,7 @@ function frame(now){
  }
  ctx.globalAlpha=(1-g)*(1-mix);shine(0,0,68);star(0,0,21,4);
  ctx.globalAlpha=tree;shine(0,-265,58,pink);ctx.fillStyle='#fff2ec';star(0,-265,25);
+ surprise(t-secret);
  if(t>14.5)ribbon(t,1-mix);
  ctx.globalAlpha=1;
  const commands=[[0,'const night = stars();'],[.8,'let orbit = rings(2);'],[2.3,'const snow = explode();'],[3.6,'let tree = gather(snow);'],[5.1,'tree.rotate();'],[8,'tree.scatter();'],[11.5,'tree.gather();'],[14.5,'tree.wrap(ribbon);'],[17,'tree.lightStar();'],[18,'write(wishes);']];
@@ -111,6 +134,12 @@ function frame(now){
  $('article').style.opacity=1-mix;
  $('h1').textContent='Merry Christmas'.slice(0,Math.max(0,(t-16)*14));
  $('article div').innerHTML=wishes.map((line,i)=>line.slice(0,Math.max(0,(t-17.1-i*1.0)*11))).join('<br>');
+ const age=t-secret;
+ if(age<8){
+  const note=['李奥，你找到啦！','别人抬头看见了星星，','你点亮的这颗，','藏着我多送你的一份好运。'];
+  $('article div').innerHTML=note.map((line,i)=>line.slice(0,Math.max(0,(age-i*.82)*14))).join('<br>');
+  $('article').style.opacity=(1-mix)*(1-smooth(age-7))
+ }
  requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
