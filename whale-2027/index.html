@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d1b">
 <meta name="referrer" content="no-referrer">
-<title>一起跨年</title>
+<title>小六，2027新年快乐！</title>
 <!-- 鲸过零点。只要修改下一行 JSON 的 to 和 note，就能制作专属副本。 -->
-<script type="application/json" id="gift">{"to":"李奥","note":"新年快乐"}</script>
+<script type="application/json" id="gift">{"to":"小六","note":"开心的事记得和我分享","split":4}</script>
 <script type="text/plain" id="source-license">MIT License
 
 Copyright (c) 2026 qingsong782-svg
@@ -277,7 +277,7 @@ body[data-view=home] .address:after,body[data-view=home] .address:before{backgro
 body[data-view=home] .address:before{transform:rotate(180deg)}
 @media(min-aspect-ratio:13/10){.shade{background:linear-gradient(90deg,#04091851,#02081373 21%,#05081002 49%,transparent 80%)}}
 </style>
-</head>
+<style>#wish{position:fixed;inset:0;z-index:50;display:grid;place-content:center;text-align:center;background:#040e22df;color:#fff6db;font:clamp(17px,4.6vw,28px)/2.1 WishBrush,serif;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s}body[data-view=end][data-six=yes] #wish{opacity:1;visibility:visible;}#wish strong{font-size:1.4em;color:#ffdc95}#wish button{margin:24px auto;padding:8px 20px;color:white;border:1px solid #ffffff66;border-radius:30px;background:transparent}body[data-view=end][data-six=yes] #wish button{pointer-events:auto}</style></head>
 <body data-view="loading">
 <canvas id="scene" role="img" aria-label="鲸跃出灯城，烟花落满江面。播放时可点按夜空加放烟花。"></canvas>
 <div class="shade"></div>
@@ -303,7 +303,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
 </header>
 <main id="welcome">
  <div class="address"><span id="recipient"></span></div>
- <h1>一起跨年</h1>
+ <h1>小六，一起跨年</h1>
  <div class="actions">
   <button class="primary" id="play"><svg aria-hidden="true"><use href="#i-play"/></svg>点亮烟花</button>
   <button class="secondary" id="personal"><svg aria-hidden="true"><use href="#i-edit"/></svg>写祝福</button>
@@ -350,7 +350,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
  </section>
 </dialog>
 <div role="status" id="toast"></div>
-<script>
+<div id="wish"><strong>小六，2027新年快乐！</strong>希望新的一年，<br>你有更多开心的事，<br>也有更多开心的事和我分享。<button onclick="document.getElementById('pause').click()">再看一次</button></div><script>
 'use strict';
 (()=>{
 // 鲸过零点. Parametric humpback. x runs snout to flukes, y dorsal, z spans the flippers.
@@ -4432,7 +4432,7 @@ function controls(){
  if(view==='play'&&!dragging)hideToken=setTimeout(()=>{if(view==='play'&&!dragging)document.body.classList.add('clear')},1650);
 }
 function state(v) {
- view=v;document.body.dataset.view=v;
+ view=v;document.body.dataset.view=v;document.body.dataset.six=gift.to==='小六'?'yes':'no';
  $('pauseIcon').setAttribute('href',v==='play'?'#i-pause':'#i-play');
  $('pause').setAttribute('aria-label',v==='play'?'暂停':v==='end'?'重播':'播放');
  $('loading').hidden=true;
